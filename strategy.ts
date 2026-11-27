@@ -95,7 +95,8 @@ export interface Params {
 // creator bought 0.05-1 SOL and has not sold, price already up >=20% from
 // create (early spikes that keep running beat flat launches: flat ones
 // almost never 2x). Exits: first take-profit +25% (sell a quarter), full
-// take-profit +100%, stop -8%, trailing stop 15% armed at +10%.
+// take-profit +100%, stop -8%, trailing stop 15% armed at +10%, and a hard
+// 200-slot cap: positions that have not paid by then almost never do.
 export const DEFAULT_PARAMS: Params = {
   maxEntryAge: 10,
   stakeSol: 0.3,
@@ -118,7 +119,7 @@ export const DEFAULT_PARAMS: Params = {
   stopLoss: 0.08,
   trail: 0.15,
   trailArm: 0.1,
-  maxHold: 1200,
+  maxHold: 200,
   holdIfUp: 0.1,
   fadeWindow: 20,
   exitFlowSol: 0.5,
